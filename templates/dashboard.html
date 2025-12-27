@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard | Quiz Master</title>
+</head>
+<body>
+    <h1>Dashboard</h1>
+
+    {% if session.role == 'creator' %}
+        <p>👨‍🏫 Teacher Panel</p>
+        <button>Create Quiz</button>
+    {% else %}
+        <p>👨‍🎓 Student Panel</p>
+        <button>Attend Quiz</button>
+    {% endif %}
+
+    <a href="/">Logout</a>
+</body>
+</html>

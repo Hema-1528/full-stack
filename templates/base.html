@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz Master</title>
+<style>
+body{margin:0;font-family:Arial;background:#f2f2f2}
+.navbar{
+  background:#222;
+  color:white;
+  padding:15px;
+  display:flex;
+  justify-content:space-between;
+}
+.logo{font-size:22px;font-weight:bold}
+.menu a{
+  color:white;
+  text-decoration:none;
+  margin:0 15px;
+  font-weight:bold;
+}
+.container{padding:30px}
+table{
+  width:100%;
+  background:white;
+  border-collapse:collapse;
+}
+th,td{
+  padding:12px;
+  text-align:center;
+  border-bottom:1px solid #ccc;
+}
+th{background:#4facfe;color:white}
+button{
+  padding:6px 12px;
+  border:none;
+  border-radius:6px;
+  background:#4facfe;
+  color:white;
+  cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="navbar">
+ <div class="logo">Quiz Master</div>
+ <div class="menu">
+   <a href="/student/dashboard">Home</a>
+   <a href="/student/dashboard">Quiz</a>
+   <a href="#">Summary</a>
+   <a href="#">Profile</a>
+   <a href="/logout">Logout</a>
+ </div>
+</div>
+
+<div class="container">
+{% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

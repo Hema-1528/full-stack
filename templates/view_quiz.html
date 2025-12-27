@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Quiz</title>
+    <style>
+        body { font-family: Arial; background:#f5f7fa; padding:30px; }
+        .card {
+            background:white;
+            width:60%;
+            margin:auto;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 { text-align:center; }
+        ul { margin-top:20px; }
+        li { padding:10px; font-size:18px; }
+        a {
+            display:block;
+            width:200px;
+            margin:20px auto;
+            text-align:center;
+            background:#007bff;
+            color:white;
+            padding:12px;
+            text-decoration:none;
+            border-radius:5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>{{ quiz.subject }} - {{ quiz.chapter }}</h2>
+
+    <h3>Questions:</h3>
+    <ul>
+        {% for q in quiz.questions %}
+        <li>{{ q }}</li>
+        {% endfor %}
+    </ul>
+
+    <a href="/student/quiz/{{ quiz.id }}/start">Start Quiz</a>
+</div>
+
+</body>
+</html>

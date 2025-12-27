@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Student</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f7f7f7; padding: 50px; }
+        .container { background-color: #fff; padding: 20px; border-radius: 8px; max-width: 500px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { text-align: center; color: #333; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input { width: 100%; padding: 8px; margin-top: 5px; border-radius: 4px; border: 1px solid #ccc; }
+        button { margin-top: 20px; padding: 10px 20px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        a { display: block; text-align: center; margin-top: 15px; text-decoration: none; color: #555; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Edit Student - {{ student.name }}</h2>
+
+        <!-- Form starts -->
+        <form method="POST" action="{{ url_for('update_student', id=student.id) }}">
+            <label>Name:</label>
+            <input type="text" name="name" value="{{ student.name }}" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ student.email }}" required>
+
+            <button type="submit">Update</button>
+        </form>
+        <!-- Form ends -->
+
+        <a href="{{ url_for('admin_students') }}">Back to Students List</a>
+    </div>
+</body>
+</html>

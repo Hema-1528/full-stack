@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ subject }} - Student Results</title>
+    <style>
+        body {
+            font-family: Segoe UI;
+            background:#f4f6fb;
+        }
+        .container {
+            width:80%;
+            margin:40px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align:center;
+            margin-bottom:20px;
+        }
+        table {
+            width:100%;
+            border-collapse:collapse;
+        }
+        th {
+            background:#4e73df;
+            color:white;
+            padding:12px;
+        }
+        td {
+            padding:10px;
+            border-bottom:1px solid #ddd;
+            text-align:center;
+        }
+        tr:hover {
+            background:#f1f1f1;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>{{ subject }} - Students Attempted</h2>
+
+    {% if results %}
+    <table>
+        <tr>
+            <th>Student Email</th>
+            <th>Marks</th>
+        </tr>
+
+        {% for result, user in results %}
+        <tr>
+            <td>{{ user.email }}</td>
+            <td>{{ result.score }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+        <h3 style="text-align:center;color:red;">
+            No students attempted this quiz yet
+        </h3>
+    {% endif %}
+</div>
+
+</body>
+</html>

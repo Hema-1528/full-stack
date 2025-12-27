@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Students List</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f7f7f7; padding: 50px; }
+        h2 { text-align: center; color: #333; }
+        table { width: 70%; margin: 20px auto; border-collapse: collapse; background-color: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        a { text-decoration: none; margin-right: 10px; font-weight: bold; }
+        .edit { color: rgb(0, 128, 126); }
+        .delete { color: rgb(255, 0, 98); }
+    </style>
+</head>
+<body>
+
+    <h2>Students List (Admin Dashboard)</h2>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.email }}</td>
+            <td>
+                <a href="{{ url_for('edit_student', id=student.id) }}" class="edit">Edit</a>
+                <a href="{{ url_for('delete_student', id=student.id) }}" class="delete" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div style="text-align:center; margin-top:20px;">
+        <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+    </div>
+
+</body>
+</html>

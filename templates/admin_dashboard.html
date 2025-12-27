@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        /* ===== General ===== */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f6f8; margin: 0; padding: 0; }
+        h1, h2 { text-align: center; color: #333; }
+        a { text-decoration: none; }
+
+        /* ===== Navbar ===== */
+        nav { background-color: #1f2937; padding: 15px 0; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+        nav ul { list-style: none; display: flex; justify-content: center; margin: 0; padding: 0; }
+        nav ul li { margin: 0 20px; }
+        nav ul li a { color: #f9fafb; font-weight: bold; font-size: 16px; transition: 0.3s; }
+        nav ul li a:hover { color: #60a5fa; }
+
+        /* ===== Content ===== */
+        .content { max-width: 1000px; margin: 30px auto; padding: 20px; background-color: #fff; border-radius: 10px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+        .welcome { margin-bottom: 30px; font-size: 18px; text-align: center; color: #4b5563; }
+
+        /* ===== Table ===== */
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+        th { background-color: #f3f4f6; color: #374151; font-weight: bold; }
+        tr:hover { background-color: #f9fafb; }
+
+        /* ===== Actions ===== */
+        a.action { margin-right: 10px; font-weight: bold; }
+        .edit { color: #10b981; }
+        .edit:hover { color: #059669; }
+        .delete { color: #ef4444; }
+        .delete:hover { color: #b91c1c; }
+
+        /* ===== Footer link ===== */
+        .back { text-align: center; margin-top: 20px; }
+        .back a { color: #2563eb; font-weight: bold; }
+        .back a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <ul>
+        <li><a href="{{ url_for('admin_dashboard') }}">Home</a></li>
+        <li><a href="{{ url_for('admin_students') }}">Students</a></li>
+        <li><a href="{{ url_for('teacher_students') }}">Teachers</a></li> <!-- Teacher link add -->
+        <li><a href="{{ url_for('logout') }}">Logout</a></li>
+    </ul>
+</nav>
+
+<h1>Admin Dashboard</h1>
+
+<div class="content">
+    <h2>Welcome, Admin!</h2>
+    <p class="welcome">Manage all students and teachers efficiently from this dashboard.</p>
+
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+        {% for student in students %}
+        <tr>
+            <td>{{ student.id }}</td>
+            <td>{{ student.email }}</td>
+            <td>
+                <a href="{{ url_for('edit_student', id=student.id) }}" class="action edit">Edit</a>
+                <a href="{{ url_for('delete_student', id=student.id) }}" class="action delete" onclick="return confirm('Are you sure?')">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <div class="back">
+        <a href="{{ url_for('admin_dashboard') }}">Back to Admin Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

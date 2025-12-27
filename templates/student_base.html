@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Panel</title>
+    <style>
+        body { margin:0; font-family: Arial; background:#f4f6f9; }
+        .navbar {
+            background:#007bff;
+            padding:15px;
+            color:white;
+            display:flex;
+            justify-content:space-between;
+        }
+        .navbar a {
+            color:white;
+            margin:0 15px;
+            text-decoration:none;
+            font-weight:bold;
+        }
+        .content {
+            padding:20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div><b>Quiz Master</b></div>
+    <div>
+        <a href="/student/dashboard">Home</a>
+        <a href="/student/dashboard">Quiz</a>
+        <a href="/student/summary">Summary</a>
+        <a href="/student/profile">Profile</a>
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

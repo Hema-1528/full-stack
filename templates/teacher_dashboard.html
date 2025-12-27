@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teacher Dashboard</title>
+    <style>
+        body {
+            font-family: Segoe UI, sans-serif;
+            background:#f4f6fb;
+        }
+        .container {
+            width:80%;
+            margin:40px auto;
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align:center;
+            margin-bottom:20px;
+        }
+        table {
+            width:100%;
+            border-collapse:collapse;
+        }
+        th {
+            background:#4e73df;
+            color:white;
+            padding:12px;
+        }
+        td {
+            padding:10px;
+            border-bottom:1px solid #ddd;
+            text-align:center;
+        }
+        tr:hover {
+            background:#f1f1f1;
+        }
+        .btn {
+            padding:8px 14px;
+            background:#4e73df;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+        }
+        .top-bar {
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <h2>Teacher Dashboard</h2>
+        <a href="{{ url_for('add_quiz') }}" class="btn">+ Add Quiz</a>
+    </div>
+
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Chapter</th>
+            <th>Date</th>
+            <th>Duration</th>
+            <th>Action</th>
+        </tr>
+
+        {% for quiz in quizzes %}
+        <tr>
+            <td>{{ quiz.subject }}</td>
+            <td>{{ quiz.chapter }}</td>
+            <td>{{ quiz.date }}</td>
+            <td>{{ quiz.duration }}</td>
+            <td>
+                <a href="{{ url_for('quiz_students', quiz_name=quiz.subject) }}" class="btn">
+                    View
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Start Quiz</title>
+    <style>
+        body { font-family: Arial; background:#eef2f7; padding:20px; }
+        .box {
+            background:white;
+            width:70%;
+            margin:auto;
+            padding:30px;
+            border-radius:10px;
+        }
+        h2 { text-align:center; }
+        .q {
+            margin:20px 0;
+            font-size:18px;
+        }
+        button {
+            background:#28a745;
+            color:white;
+            padding:12px 30px;
+            border:none;
+            border-radius:6px;
+            font-size:18px;
+            display:block;
+            margin:auto;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+<h2>Quiz Started</h2>
+
+<form method="post">
+    {% for q in questions %}
+    <div class="q">
+        <b>{{ q.question }}</b><br>
+        {% for opt in q.options %}
+        <input type="radio" name="q{{ q.id }}"> {{ opt }}<br>
+        {% endfor %}
+    </div>
+    {% endfor %}
+
+    <button type="submit">Submit Quiz</button>
+</form>
+</div>
+
+</body>
+</html>

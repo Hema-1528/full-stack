@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add New Quiz</title>
+    <style>
+        body { font-family: Arial; background:#f4f6f9; padding:50px; }
+        form { width:400px; margin:auto; background:white; padding:20px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+        input, button { width:100%; padding:10px; margin:10px 0; }
+        button { background:#28a745; color:white; border:none; cursor:pointer; }
+        h2 { text-align:center; }
+    </style>
+</head>
+<body>
+
+<h2>Add New Quiz</h2>
+
+<form method="POST">
+    <input type="text" name="subject" placeholder="Subject" required>
+    <input type="text" name="chapter" placeholder="Chapter" required>
+    <input type="date" name="date" required>
+    <input type="text" name="duration" placeholder="Duration (e.g., 30 mins)" required>
+    <button type="submit">Add Quiz</button>
+</form>
+
+</body>
+</html>
